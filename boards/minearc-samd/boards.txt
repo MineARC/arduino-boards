@@ -91,6 +91,38 @@ bloodhound.menu.usbstack.arduino=Arduino
 bloodhound.menu.usbstack.tinyusb=TinyUSB
 bloodhound.menu.usbstack.tinyusb.build.flags.usbstack=-DUSE_TINYUSB
 
+# MineARC P340 Satellite Node (PCB04): Bloodhound MCU with satellite-node PWM/UART pin map.
+# No bootloader: the image is linked at 0x0 and programmed over SWD (J-Link / Flasher).
+satellite_node.name=Satellite Node
+satellite_node.upload.tool=bossac18
+satellite_node.upload.protocol=sam-ba
+satellite_node.upload.maximum_size=507904
+satellite_node.upload.offset=0x0000
+satellite_node.upload.use_1200bps_touch=true
+satellite_node.upload.wait_for_upload_port=true
+satellite_node.upload.native_usb=true
+satellite_node.build.mcu=cortex-m4
+satellite_node.build.f_cpu=120000000L
+satellite_node.build.usb_product="Satellite Node"
+satellite_node.build.usb_manufacturer="MineARC"
+satellite_node.build.board=SATELLITE_NODE
+satellite_node.build.core=arduino
+satellite_node.build.extra_flags=-D__SAMD51J19A__ -D__SAMD51__ {build.usb_flags} -D__FPU_PRESENT -DARM_MATH_CM4 -mfloat-abi=hard -mfpu=fpv4-sp-d16
+satellite_node.build.ldscript=linker_scripts/gcc/flash_without_bootloader.ld
+satellite_node.build.openocdscript=openocd_scripts/satellite_node.cfg
+satellite_node.build.variant=satellite_node
+satellite_node.build.variant_system_lib=
+satellite_node.build.vid=0x239A
+satellite_node.build.pid=0x8020
+satellite_node.compiler.arm.cmsis.ldflags="-L{build.variant.path}" -larm_cortexM4lf_math -mfloat-abi=hard -mfpu=fpv4-sp-d16
+satellite_node.menu.cache.on=Enabled
+satellite_node.menu.cache.on.build.cache_flags=-DENABLE_CACHE
+satellite_node.menu.cache.off=Disabled
+satellite_node.menu.cache.off.build.cache_flags=
+satellite_node.menu.usbstack.arduino=Arduino
+satellite_node.menu.usbstack.tinyusb=TinyUSB
+satellite_node.menu.usbstack.tinyusb.build.flags.usbstack=-DUSE_TINYUSB
+
 calstation.name=Calstation
 calstation.upload.tool=bossac18
 calstation.upload.protocol=sam-ba
